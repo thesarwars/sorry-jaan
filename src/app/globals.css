@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm, candlelit palette pulled from the photographs */
+  --color-night: #140a10;
+  --color-dusk: #241320;
+  --color-ink: #38202b;
+  --color-cream: #fdf5ef;
+  --color-blush: #f8e2e4;
+  --color-petal: #e7a3b2;
+  --color-rose: #d1748c;
+  --color-wine: #8d3d55;
+  --color-gold: #d9a24c;
+  --color-goldlight: #f0d29a;
+
+  --font-display: var(--font-display), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-hand), "Segoe Script", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-night);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-rose);
+  color: var(--color-cream);
+}
+
+/* ---------------------------------------------------------------
+   Light sweep that is masked to the shape of her cut-out portrait.
+   The PNG's own alpha channel becomes the mask, so the highlight
+   only ever travels across her dress and hijab - never the page.
+
+   A second mask layer cuts a soft hole over her face. A specular
+   highlight sliding across fabric reads as sequins; the same
+   highlight sliding across eyes blows the sclera out to flat white
+   and reads as a blank stare. Fabric gets the light, she doesn't.
+   --------------------------------------------------------------- */
+.portrait-mask {
+  -webkit-mask-image: url("/her.png");
+  mask-image: url("/her.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Silhouette, minus a soft cut-out over her face. Used for the specular
+   sweep only: a hard highlight sliding across fabric reads as sequins, but
+   the same highlight crossing her eyes flattens them. The warm lamp glow
+   still falls on her face - that one is flattering, so it keeps the plain
+   silhouette mask above. Degrades to the plain mask where mask-composite
+   is unsupported. */
+.portrait-mask-skin-safe {
+  --face-guard: radial-gradient(
+    20% 13% at 52.5% 13%,
+    transparent 0%,
+    transparent 55%,
+    #000 100%
+  );
+
+  -webkit-mask-image: url("/her.png"), var(--face-guard);
+  mask-image: url("/her.png"), var(--face-guard);
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-position: center, center;
+  mask-position: center, center;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.shimmer-sweep {
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 244, 220, 0.12) 45%,
+    rgba(255, 250, 235, 0.55) 50%,
+    rgba(255, 244, 220, 0.12) 55%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  animation: sweep 5.2s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes sweep {
+  0%,
+  12% {
+    background-position: 190% 0;
+  }
+  60%,
+  100% {
+    background-position: -90% 0;
+  }
+}
+
+/* A warm blush that pulses over her, as if the lamp light were breathing */
+.warmth-wash {
+  background: radial-gradient(
+    62% 44% at 50% 34%,
+    rgba(255, 206, 168, 0.5) 0%,
+    rgba(226, 137, 156, 0.22) 45%,
+    transparent 78%
+  );
+  animation: warmth 7s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes warmth {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* Candle flame flicker for the lamp inside the illustration */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  18% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+  32% {
+    opacity: 0.6;
+    transform: scale(0.99);
+  }
+  47% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+  63% {
+    opacity: 0.68;
+    transform: scale(1.01);
+  }
+  81% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.flicker {
+  animation: flicker 6.5s ease-in-out infinite;
+}
+
+/* Slow Ken Burns drift for the illustration */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-1.4%, -2%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+}
+
+.kenburns {
+  animation: kenburns 26s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.12);
+  }
+  56% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+/* Gilded text treatment for the big display lines */
+.gilded {
+  background: linear-gradient(
+    100deg,
+    #f6e3c4 0%,
+    #d9a24c 22%,
+    #fff6e6 42%,
+    #e7a3b2 62%,
+    #d9a24c 82%,
+    #f6e3c4 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gild 9s linear infinite;
+}
+
+@keyframes gild {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .shimmer-sweep,
+  .warmth-wash,
+  .flicker,
+  .kenburns,
+  .heartbeat,
+  .gilded {
+    animation: none !important;
+  }
+
+  .gilded {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: var(--color-goldlight);
+  }
+}
